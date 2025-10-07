@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>實際案例｜Your Studio</title>
+  <meta name="description" content="Your Studio 作品案例集：住宅、商空、廚房、衛浴、辦公空間等完工實照。" />
+  <meta property="og:title" content="作品案例｜Your Studio" />
+  <meta property="og:description" content="Your Studio 作品案例集：住宅、商空、廚房、衛浴、辦公空間等完工實照。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200" />
+  <style>
+    :root{
+      --wrap: 1100px;
+      --bg: #0f1115;
+      --card: #171a21;
+      --muted:#a8b0bd;
+      --text:#e8edf4;
+      --accent:#8b7bff;
+      --accent-2:#4dd7c5;
+      --radius: 18px;
+      --shadow: 0 10px 25px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:
+        radial-gradient(600px 300px at 10% -10%, rgba(139,123,255,.2), transparent 60%),
+        radial-gradient(600px 300px at 110% 10%, rgba(77,215,197,.15), transparent 60%),
+        var(--bg);
+      color:var(--text); font:16px/1.6 ui-sans-serif, system-ui, -apple-system, "Noto Sans TC", "Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      letter-spacing:.2px;
+    }
+    header{
+      position:sticky; top:0; z-index:5; backdrop-filter:saturate(140%) blur(6px);
+      background:linear-gradient(to bottom, rgba(15,17,21,.85), rgba(15,17,21,.6));
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .wrap{max-width:var(--wrap); margin:0 auto; padding:20px}
+    .topbar{display:flex; gap:14px; align-items:center; justify-content:space-between}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.5px}
+    .brand .dot{width:10px; height:10px; border-radius:50%; background:linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow:0 0 18px rgba(139,123,255,.8)}
+    .brand small{display:block; color:var(--muted); font-weight:500}
+
+    .filters{display:flex; gap:10px; flex-wrap:wrap}
+    .filters button{
+      padding:8px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.12);
+      background:#12151b; color:#dfe7f3; cursor:pointer; transition:.2s transform, .2s background;
+    }
+    .filters button[aria-pressed="true"], .filters button:hover{background:linear-gradient(135deg, rgba(139,123,255,.22), rgba(77,215,197,.18)); transform:translateY(-1px)}
+
+    main{padding:22px 0 60px}
+    .grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px}
+    @media (max-width: 980px){.grid{grid-template-columns:repeat(2, 1fr)}}
+    @media (max-width: 600px){.grid{grid-template-columns:1fr}}
+
+    figure.card{margin:0; position:relative; border-radius:var(--radius); overflow:hidden; background:var(--card); box-shadow:var(--shadow); border:1px solid rgba(255,255,255,.06)}
+    .thumb{position:relative; padding-top:66%; overflow:hidden;}
+    .thumb img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .35s ease}
+    figure.card:hover .thumb img{transform:scale(1.04)}
+    .badge{position:absolute; left:10px; top:10px; display:flex; gap:6px; flex-wrap:wrap}
+    .badge span{font-size:12px; padding:4px 8px; border-radius:999px; background:rgba(0,0,0,.45); border:1px solid rgba(255,255,255,.14)}
+    figcaption{padding:12px 14px 14px}
+    .title{font-weight:700}
+    .meta{color:var(--muted); font-size:13px}
+
+    .searchbar{position:relative; flex:1; max-width:520px}
+    .searchbar input{width:100%; padding:10px 38px 10px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:#0f1217; color:#eef3fb}
+    .searchbar svg{position:absolute; right:10px; top:50%; transform:translateY(-50%); opacity:.6}
+
+    /* Lightbox */
+    .lightbox{position:fixed; inset:0; background:rgba(0,0,0,.85); display:none; align-items:center; justify-content:center; z-index:20}
+    .lightbox.open{display:flex}
+    .lb-wrap{position:relative; width:min(96vw, 1200px)}
+    .lb-img{width:100%; max-height:82vh; object-fit:contain; border-radius:14px; border:1px solid rgba(255,255,255,.15); box-shadow:var(--shadow)}
+    .lb-caption{display:flex; justify-content:space-between; gap:10px; margin-top:10px; color:#e6ecf7}
+    .lb-caption small{color:var(--muted)}
+    .lb-close, .lb-nav{position:absolute; top:50%; transform:translateY(-50%); display:grid; place-items:center; width:44px; height:44px; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2); cursor:pointer}
+    .lb-close{top:-20px; right:-20px; transform:none}
+    .lb-nav.prev{left:-20px}
+    .lb-nav.next{right:-20px}
+    .lb-close:hover, .lb-nav:hover{background:rgba(255,255,255,.16)}
+
+    footer{border-top:1px solid rgba(255,255,255,.08); background:rgba(0,0,0,.25)}
+    .cta{display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; padding:24px 0}
+    .cta .btn{padding:10px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:linear-gradient(135deg, rgba(139,123,255,.25), rgba(77,215,197,.2)); color:#fff; text-decoration:none}
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand">
+        <div class="dot"></div>
+        <div>
+          Your Studio<br><small>室內設計／工程管理</small>
+        </div>
+      </div>
+      <div class="searchbar">
+        <input id="search" type="search" placeholder="搜尋：關鍵字..." />
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 21l-4.3-4.3M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="wrap" style="padding-top:0">
+      <div class="filters" id="filters">
+        <button data-filter="all" aria-pressed="true">全部</button>
+        <button data-filter="住宅">住宅</button>
+        <button data-filter="商空">商空</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="gallery" class="grid" aria-live="polite"></section>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-modal="true" role="dialog">
+    <div class="lb-wrap">
+      <img class="lb-img" id="lbImg" alt="作品大圖" />
+      <div class="lb-caption">
+        <div>
+          <div id="lbTitle" style="font-weight:700"></div>
+          <small id="lbTags"></small>
+        </div>
+        <small id="lbNote"></small>
+      </div>
+      <button class="lb-close" id="lbClose" aria-label="關閉">
+        ✕
+      </button>
+      <button class="lb-nav prev" id="lbPrev" aria-label="上一張">‹</button>
+      <button class="lb-nav next" id="lbNext" aria-label="下一張">›</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap cta">
+      <div>
+        <strong>有喜歡的風格嗎？</strong>
+        <div class="muted">歡迎加 LINE 或來電諮詢，我們提供丈量與初步估價。</div>
+      </div>
+      <a class="btn" href="#" onclick="alert('請把這裡連到您的聯絡方式，如：Line、IG、表單或電話連結。')">立即聯絡我們</a>
+    </div>
+  </footer>
+
+  <script>
+    // === 1) 將您的案例資料填在這裡 ===
+    // 每一筆：src(圖片網址)、title(標題)、tags(陣列，供篩選)、note(備註)
+    const ITEMS = [
+      {src: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1600', title: '北歐風客廳・木質調', tags:['住宅','客廳','木作','北歐'], note:'台北｜28坪舊屋翻新'},
+      {src: 'https://images.unsplash.com/photo-1501045661006-fcebe0257c3f?q=80&w=1600', title: '極簡廚房・線性光帶', tags:['住宅','廚房','現代'], note:'新店｜系統櫃＋美耐板'},
+      {src: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=1600', title: '開放式辦公・透明會議室', tags:['商空','辦公','現代'], note:'內湖｜中小企業總部'},
+      {src: 'https://images.unsplash.com/photo-1505691723518-36a5ac3b2dcc?q=80&w=1600', title: '飯店風衛浴・石紋', tags:['住宅','衛浴','現代'], note:'桃園｜乾濕分離'},
+      {src: 'https://images.unsplash.com/photo-1600607687920-4ce8c559d8df?q=80&w=1600', title: '主臥・暖灰軟裝', tags:['住宅','臥室','北歐'], note:'板橋｜軟裝搭配'},
+      {src: 'https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=1600', title: '咖啡廳・品牌商空', tags:['商空','辦公','木作'], note:'永康街｜品牌形象規劃'}
+    ];
+
+    // === 2) 生成卡片 ===
+    const $gallery = document.getElementById('gallery');
+    function render(list){
+      $gallery.innerHTML = '';
+      list.forEach((item, idx) => {
+        const fig = document.createElement('figure');
+        fig.className = 'card';
+        fig.tabIndex = 0; // 鍵盤可聚焦
+        fig.dataset.tags = item.tags.join(',');
+        fig.dataset.index = idx;
+        fig.innerHTML = `
+          <div class="thumb">
+            <img loading="lazy" src="${item.src}" alt="${item.title}"/>
+            <div class="badge">${item.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+          </div>
+          <figcaption>
+            <div class="title">${item.title}</div>
+            <div class="meta">${item.note || ''}</div>
+          </figcaption>
+        `;
+        fig.addEventListener('click', () => openLightbox(idx));
+        fig.addEventListener('keypress', (e) => { if(e.key==='Enter') openLightbox(idx) });
+        $gallery.appendChild(fig);
+      });
+    }
+
+    // 初次渲染
+    render(ITEMS);
+
+    // === 3) 篩選 ===
+    const $filters = document.getElementById('filters');
+    $filters.addEventListener('click', (e) => {
+      if(e.target.tagName !== 'BUTTON') return;
+      const key = e.target.dataset.filter;
+      [...$filters.children].forEach(btn=>btn.setAttribute('aria-pressed', 'false'));
+      e.target.setAttribute('aria-pressed','true');
+      if(key === 'all') return render(ITEMS);
+      const filtered = ITEMS.filter(i => i.tags.includes(key));
+      render(filtered);
+    });
+
+    // === 4) 站內搜尋 ===
+    const $search = document.getElementById('search');
+    $search.addEventListener('input', () => {
+      const q = $search.value.trim().toLowerCase();
+      if(!q) return render(ITEMS);
+      const list = ITEMS.filter(i => (i.title+i.note+i.tags.join(',')).toLowerCase().includes(q));
+      render(list);
+    });
+
+    // === 5) Lightbox ===
+    const $lb = document.getElementById('lightbox');
+    const $lbImg = document.getElementById('lbImg');
+    const $lbTitle = document.getElementById('lbTitle');
+    const $lbTags = document.getElementById('lbTags');
+    const $lbNote = document.getElementById('lbNote');
+    const $lbPrev = document.getElementById('lbPrev');
+    const $lbNext = document.getElementById('lbNext');
+    const $lbClose= document.getElementById('lbClose');
+    let currentIndex = 0;
+
+    function openLightbox(idx){
+      currentIndex = idx;
+      const item = (document.querySelector('[aria-pressed="true"]').dataset.filter === 'all' || !document.querySelector('[aria-pressed="true"]').dataset.filter)
+        ? ITEMS[idx]
+        : Array.from($gallery.children).map(c=>ITEMS[c.dataset.index])[0] ? Array.from($gallery.children).map(c=>ITEMS[c.dataset.index])[Array.from($gallery.children).indexOf($gallery.children[idx])] : ITEMS[idx];
+      // 為避免上面在篩選後索引錯亂，直接用展示中的節點取對應 index
+      const liveNodes = Array.from($gallery.children);
+      const node = liveNodes[idx];
+      const realIndex = node ? Number(node.dataset.index) : idx;
+      const realItem = ITEMS[realIndex] || item;
+
+      $lbImg.src = realItem.src;
+      $lbTitle.textContent = realItem.title;
+      $lbTags.textContent = realItem.tags.join(' · ');
+      $lbNote.textContent = realItem.note || '';
+      $lb.classList.add('open');
+    }
+
+    function navigate(step){
+      const live = Array.from($gallery.children).map(n => Number(n.dataset.index));
+      if(!live.length) return;
+      const pos = live.indexOf(currentIndex);
+      const nextPos = (pos + step + live.length) % live.length;
+      currentIndex = live[nextPos];
+      const item = ITEMS[currentIndex];
+      $lbImg.src = item.src; $lbTitle.textContent = item.title; $lbTags.textContent = item.tags.join(' · '); $lbNote.textContent = item.note || '';
+    }
+
+    $lbPrev.onclick = () => navigate(-1);
+    $lbNext.onclick = () => navigate(+1);
+    $lbClose.onclick = () => $lb.classList.remove('open');
+    $lb.addEventListener('click', (e)=>{ if(e.target===$lb) $lb.classList.remove('open'); });
+    window.addEventListener('keydown', (e)=>{
+      if(!$lb.classList.contains('open')) return;
+      if(e.key==='Escape') $lb.classList.remove('open');
+      if(e.key==='ArrowLeft') navigate(-1);
+      if(e.key==='ArrowRight') navigate(+1);
+    });
+  </script>
+</body>
+</html>
